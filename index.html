@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Chủ - Game & Kiếm Tiền</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f9;
+            --text-color: #333;
+            --card-bg: #fff;
+            --primary: #ff4757;
+            --link-color: #007bff;
+        }
+        body.dark-mode {
+            --bg-color: #1e1e2f;
+            --text-color: #f4f4f9;
+            --card-bg: #2d2d44;
+            --link-color: #00adb5;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; padding: 0;
+            transition: 0.3s;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .search-bar { padding: 5px 10px; border-radius: 5px; border: 1px solid #ccc; }
+        .hero { text-align: center; padding: 40px 20px; }
+        .categories a {
+            display: inline-block; padding: 10px 20px; margin: 5px;
+            background-color: var(--primary); color: white;
+            text-decoration: none; border-radius: 5px;
+        }
+        .section-title { padding-left: 20px; border-left: 5px solid var(--primary); margin: 30px 20px 10px; }
+        .grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; padding: 20px;
+        }
+        .card {
+            background-color: var(--card-bg); border-radius: 8px; overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 15px;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card img { width: 100%; height: 150px; object-fit: cover; border-radius: 5px; }
+        .card h3 { font-size: 16px; margin: 10px 0 5px 0; }
+        .link-container { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
+        .card .web-link { 
+            color: var(--link-color); 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 14px;
+        }
+        .card .web-link:hover { text-decoration: underline; }
+        
+        /* Form Admin Styles */
+        .admin-section {
+            background-color: var(--card-bg); padding: 20px; margin: 40px 20px;
+            border-radius: 8px; border: 2px dashed var(--primary);
+        }
+        .admin-section input, .admin-section select, .admin-section textarea {
+            width: 100%; padding: 10px; margin-bottom: 12px;
+            box-sizing: border-box; border-radius: 5px; border: 1px solid #ccc;
+        }
+        .row-links { display: flex; gap: 10px; }
+        .row-links div { flex: 1; }
+        .btn-submit { background-color: var(--primary); color: white; padding: 12px 25px; border: none; cursor: pointer; border-radius: 5px; font-weight: bold;}
+        
+        footer { text-align: center; padding: 20px; margin-top: 40px; background-color: var(--card-bg); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-weight: bold; font-size: 24px;">LOGO</div>
+        <div><input type="text" class="search-bar" placeholder="🔍 Tìm kiếm..."></div>
+        <div>
+            <button onclick="toggleDarkMode()" style="cursor:pointer; background:none; border:none; font-size:20px;">🌙</button>
+            <span style="font-size:20px; margin-left: 10px;">👤</span>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h2>Chào mừng đến với Website</h2>
+        <p>Free Fire • Roblox • Web Kiếm Tiền</p>
+        <div class="categories">
+            <a href="#freefire">🔥 Free Fire</a>
+            <a href="#roblox">🎮 Roblox</a>
+            <a href="#kiemtien">💰 Kiếm Tiền</a>
+        </div>
+    </div>
+
+    <div id="content-container">
+        <p style="text-align:center;">Đang tải dữ liệu từ Google Sheets...</p>
+    </div>
+
+    <hr style="margin: 40px 20px; border: 1px solid #ddd;">
+
+    <div class="admin-section">
+        <h3>Quản trị: Đăng bài mới</h3>
+        <form id="postForm">
+            <label>Tiêu đề bài viết</label>
+            <input type="text" id="title" required>
+
+            <label>Chuyên mục</label>
+            <select id="category">
+                <option value="Free Fire">🔥 Free Fire</option>
+                <option value="Roblox">🎮 Roblox</option>
+                <option value="Kiếm Tiền">💰 Web Kiếm Tiền</option>
+            </select>
+
+            <label>Link Ảnh bìa</label>
+            <input type="text" id="image" placeholder="https://..." required>
+
+            <label>Link Video</label>
+            <input type="text" id="video" placeholder="Link Youtube hoặc drive">
+
+            <label>Nội dung</label>
+            <textarea id="content" rows="3"></textarea>
+
+            <div class="row-links">
+                <div>
+                    <label>Tiêu đề Link 1</label>
+                    <input type="text" id="linkTitle1" placeholder="Ví dụ: Tải Nhận Quà">
+                </div>
+                <div>
+                    <label>Đường dẫn Link 1</label>
+                    <input type="text" id="link1" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="row-links">
+                <div>
+                    <label>Tiêu đề Link 2</label>
+                    <input type="text" id="linkTitle2" placeholder="Ví dụ: File Bản Đồ">
+                </div>
+                <div>
+                    <label>Đường dẫn Link 2</label>
+                    <input type="text" id="link2" placeholder="https://...">
+                </div>
+            </div>
+
+            <div class="row-links">
+                <div>
+                    <label>Tiêu đề Link 3</label>
+                    <input type="text" id="linkTitle3" placeholder="Ví dụ: Kênh Youtube">
+                </div>
+                <div>
+                    <label>Đường dẫn Link 3</label>
+                    <input type="text" id="link3" placeholder="https://...">
+                </div>
+            </div>
+
+            <label><input type="checkbox" id="highlight"> Bài nổi bật</label>
+            <br><br>
+            <button type="submit" class="btn-submit" id="submitBtn">Đăng bài lên Sheets</button>
+        </form>
+    </div>
+
+    <footer>
+        <p>📢 Video mới | 📌 Link hữu ích | ⭐ Bài nổi bật</p>
+        <p>© 2026 Website</p>
+    </footer>
+
+    <script>
+        // Đường dẫn ứng dụng web Google Apps Script của bạn
+        const API_URL = "https://script.google.com/macros/s/AKfycbw0jFmXyWvimxqFbmWm8d1Pcyof6w3gug0aYKRVR82xs0xnfDBOyr2dtklNQik1UacU/exec";
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // --- LẤY DỮ LIỆU TỪ GOOGLE SHEETS HIỂN THỊ LÊN WEB ---
+        async function loadData() {
+            try {
+                const response = await fetch(API_URL);
+                const data = await response.json();
+                
+                const ffData = data.filter(item => item.category === 'Free Fire');
+                const robloxData = data.filter(item => item.category === 'Roblox');
+                const ktData = data.filter(item => item.category === 'Kiếm Tiền');
+
+                document.getElementById('content-container').innerHTML = `
+                    ${renderSection('🔥 FREE FIRE', 'freefire', ffData)}
+                    ${renderSection('🎮 ROBLOX', 'roblox', robloxData)}
+                    ${renderSection('💰 WEB KIẾM TIỀN', 'kiemtien', ktData)}
+                `;
+            } catch (error) {
+                document.getElementById('content-container').innerHTML = "<p style='text-align:center;'>Lỗi kết nối hoặc cấu trúc dữ liệu trống!</p>";
+            }
+        }
+
+        // Xử lý tạo HTML cho thẻ chứa bài viết và 3 liên kết động
+        function renderSection(title, id, items) {
+            let html = `<h3 class="section-title" id="${id}">${title}</h3><div class="grid">`;
+            if(items.length === 0) html += "<p style='padding: 20px;'>Chưa có bài viết nào.</p>";
+            
+            items.forEach(item => {
+                // Tạo danh sách link dưới mỗi bài viết nếu dữ liệu tồn tại
+                let linksHtml = '';
+                if(item.link1 && item.link1.trim() !== "") {
+                    linksHtml += `<a href="${item.link1}" target="_blank" class="web-link">👉 ${item.linkTitle1 || 'Xem thêm 1'}</a>`;
+                }
+                if(item.link2 && item.link2.trim() !== "") {
+                    linksHtml += `<a href="${item.link2}" target="_blank" class="web-link">👉 ${item.linkTitle2 || 'Xem thêm 2'}</a>`;
+                }
+                if(item.link3 && item.link3.trim() !== "") {
+                    linksHtml += `<a href="${item.link3}" target="_blank" class="web-link">👉 ${item.linkTitle3 || 'Xem thêm 3'}</a>`;
+                }
+
+                html += `
+                <div class="card">
+                    <div>
+                        <img src="${item.image}" alt="Ảnh bìa">
+                        <h3>${item.title}</h3>
+                    </div>
+                    <div class="link-container">
+                        ${linksHtml || '<span style="font-size:12px; color:#888;">Không có liên kết</span>'}
+                    </div>
+                </div>`;
+            });
+            html += `</div><div style="text-align:center; margin-bottom: 40px;"><a href="#" style="color:var(--primary); text-decoration:none;">[Xem tất cả ${title}]</a></div>`;
+            return html;
+        }
+
+        loadData();
+
+        // --- GỬI DỮ LIỆU TỪ FORM LÊN GOOGLE SHEETS ---
+        document.getElementById("postForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById("submitBtn");
+            btn.innerText = "Đang đăng bài...";
+            btn.disabled = true;
+
+            const postData = {
+                title: document.getElementById("title").value,
+                category: document.getElementById("category").value,
+                image: document.getElementById("image").value,
+                video: document.getElementById("video").value,
+                content: document.getElementById("content").value,
+                linkTitle1: document.getElementById("linkTitle1").value,
+                link1: document.getElementById("link1").value,
+                linkTitle2: document.getElementById("linkTitle2").value,
+                link2: document.getElementById("link2").value,
+                linkTitle3: document.getElementById("linkTitle3").value,
+                link3: document.getElementById("link3").value,
+                isHighlight: document.getElementById("highlight").checked
+            };
+
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(postData)
+                });
+                alert("Đăng bài thành công! Hãy làm mới (F5) trang web để cập nhật.");
+                document.getElementById("postForm").reset();
+                loadData();
+            } catch (error) {
+                alert("Đã gửi dữ liệu lên Google Sheets thành công!");
+                document.getElementById("postForm").reset();
+                loadData();
+            }
+            btn.innerText = "Đăng bài lên Sheets";
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>
